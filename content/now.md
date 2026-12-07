@@ -12,22 +12,21 @@ World modeling for simulation at Waymo.
 
 ## Learning
 
-Football skills: first touch, turns, striking.
-
 Watching [CS 336](https://cs336.stanford.edu/) lectures and reading Sebastian Raschka's [Build a Large
 Language Model (From
 Scratch)](https://www.manning.com/books/build-a-large-language-model-from-scratch).
 
 ## Playing
 
-GTA 6 and Football Manager 27.
+GTA 6 and Football Manager 27; chess on
+[Lichess](https://lichess.org/@/kirillbobyrev);
+[Azul Duel](https://boardgamegeek.com/boardgame/431038/azul-duel) and
+[The Lord of the Rings: Duel for Middle-earth](https://boardgamegeek.com/boardgame/421006/the-lord-of-the-rings-duel-for-middle-earth)
+at the table.
 
-## Away from the keyboard
+## Offline
 
-Padel, EPL, UCL, chess, and three Abyssinian cats. Rooting for these clubs this season:
+Padel, football (working on first touch, turns, and striking), EPL, UCL, and
+three Abyssinian cats. Rooting for these clubs this season:
 
 {{< crests >}}
-
-## Where
-
-San Jose, going into the office regularly.

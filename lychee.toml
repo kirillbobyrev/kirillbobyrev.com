@@ -4,6 +4,8 @@ exclude = [
   # Bot protection answers 403/999 whether or not the link works.
   '^https://(www\.)?(linkedin|twitter|x|instagram)\.com/',
   '^https://(www\.)?2700chess\.com/',
+  '^https://(www\.)?boardgamegeek\.com/',
+  '^https://lichess\.org/',
   '^https://papers\.ssrn\.com/',
   '^https://statmodeling\.stat\.columbia\.edu/',
 ]
