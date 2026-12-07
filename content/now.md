@@ -22,12 +22,10 @@ Scratch)](https://www.manning.com/books/build-a-large-language-model-from-scratc
 
 GTA 6 and Football Manager 27.
 
+Board games: Azul Duel and The Lord of the Rings: Duel for Middle-earth.
+
 ## Away from the keyboard
 
 Padel, EPL, UCL, chess, and three Abyssinian cats. Rooting for these clubs this season:
 
 {{< crests >}}
-
-## Where
-
-San Jose, going into the office regularly.
