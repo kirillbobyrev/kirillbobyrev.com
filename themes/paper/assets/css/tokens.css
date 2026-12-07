@@ -1,7 +1,7 @@
 /* Design tokens.
 
-   Newsreader for everything: running text, nav, dates, with its display
-   cut for h1 titles. JetBrains Mono only inside code. Titles are
+   Newsreader for everything: running text, nav, dates and titles, all
+   in its one text cut. JetBrains Mono only inside code. Titles are
    regular-weight, section headings semibold; italics are kept for the
    quiet meta lines (dates, captions, footnotes), never headings.
 
@@ -9,7 +9,7 @@
    the prose size, so every step is the same visual distance from the
    next. Each has one job:
      --text-sm     captions, footnotes (one step down)
-     --text-base   interface text: nav, dates, meta, contents, tables
+     --text-base   interface text: nav, dates, meta, tables
                    (half a step down)
      --text-prose  running prose, 20px.
      --text-md     subheads, the lede and deck, Writing-index titles
@@ -24,7 +24,6 @@
   color-scheme: light dark;
 
   --font-serif: "Newsreader", "Newsreader Fallback", Georgia, serif;
-  --font-display: "Newsreader Display", var(--font-serif);
   --font-mono:
     "JetBrains Mono", "SF Mono", Menlo, "Cascadia Code", "Roboto Mono",
     Consolas, monospace;
@@ -81,16 +80,12 @@
      little more, with looser leading to keep long lines easy to track.
      rem, so it also grows with the root font-size (base.css). */
   --measure: 45rem;
-  /* Articles span this frame on wide screens: the contents rail in the
-     left margin, sidenotes in the right. Widen it with --measure, so
-     the margins keep their room. */
-  --frame: min(94vw, 106rem);
   /* Figures, diagrams, wide tables and long code break out to this.
      Keep the `sizes` attribute in responsive-img.html in step. */
   --measure-wide: min(92vw, clamp(68rem, 64vw + 4rem, 84rem));
 
-  /* Clearance above fragment targets and the sticky contents list. The
-     header scrolls away, so this is just breathing room. */
+  /* Clearance above fragment targets. The header scrolls away, so this
+     is just breathing room. */
   --header-offset: var(--space-l);
 }
 

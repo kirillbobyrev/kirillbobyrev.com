@@ -1,55 +1,16 @@
 {{- define "main" -}}
-  {{- /* Table of contents: on by default for long posts with a few sections */ -}}
-  {{- /* to navigate; `toc = true/false` in front matter overrides either way. */ -}}
-  {{- $toc := and (ge .WordCount 1500) (ge (len .Fragments.HeadingsMap) 3) -}}
-  {{- if isset .Params "toc" -}}
-    {{- $toc = .Params.toc -}}
-  {{- end -}}
-  {{- $toc = and $toc .TableOfContents -}}
   <article class="main-content">
     <header class="article-header">
       <h1>{{ .Title }}</h1>
-      {{- if .Date -}}
-        <div class="article-meta">
-          <time datetime="{{ .Date.Format "2006-01-02" }}"
-            >{{ .Date.Format "January 2, 2006" }}</time
-          >
-          <span aria-hidden="true">·</span>
-          <span>{{ .ReadingTime }} min read</span>
-        </div>
+      {{- with .Date -}}
+        <time class="article-meta" datetime="{{ .Format "2006-01-02" }}"
+          >{{ .Format "January 2, 2006" }}</time
+        >
       {{- end -}}
       {{- with .Params.deck -}}
         <p class="article-deck">{{ . }}</p>
       {{- end -}}
     </header>
-    <div class="article-body">
-      {{- if $toc -}}
-        <div class="toc-rail">
-          <details class="toc" open>
-            <summary class="toc-summary">Contents</summary>
-            {{- replace .TableOfContents `<nav id="TableOfContents">` `<nav id="TableOfContents" aria-label="Contents">` | safeHTML -}}
-          </details>
-        </div>
-        {{- partial "script.html" (dict "path" "js/toc.js") -}}
-      {{- end -}}
-      <div class="prose">{{ partial "sidenotes.html" .Content }}</div>
-    </div>
-    <nav class="post-nav" aria-label="Post">
-      <a href="/blog/" class="post-nav-link">
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M19 12H5M11 6l-6 6 6 6" /></svg
-        >Writing
-      </a>
-    </nav>
+    <div class="prose">{{ .Content }}</div>
   </article>
 {{- end -}}
