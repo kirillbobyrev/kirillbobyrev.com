@@ -18,6 +18,10 @@ Watching CS 312 lectures and reading Sebastian Raschka's [Build a Large
 Language Model (From
 Scratch)](https://www.manning.com/books/build-a-large-language-model-from-scratch).
 
+## Playing
+
+GTA 6 and Football Manager 27.
+
 ## Away from the keyboard
 
 Padel, EPL, UCL, chess, and three Abyssinian cats. Rooting for these clubs this season:
