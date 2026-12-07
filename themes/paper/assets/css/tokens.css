@@ -12,8 +12,9 @@
      --text-base   interface text: nav, dates, meta, contents, tables
                    (half a step down)
      --text-prose  running prose, 20px.
-     --text-md     subheads, the lede and deck (one step up)
-     --text-lg     article h2, Writing-index titles (two steps up)
+     --text-md     subheads, the lede and deck, Writing-index titles
+                   (one step up)
+     --text-lg     article h2 (two steps up)
      --text-xl     every h1 (four steps up on desktop; less on phones,
                    where the scale tightens to 1.2)
 
@@ -75,13 +76,15 @@
      the column widens on big monitors. */
   --leading: 1.5;
 
-  /* The reading column, about 75 characters of prose. Big monitors get a
+  /* The reading column, about 85 characters of prose: on the wide side
+     of comfortable, which the 1.5 leading carries. Big monitors get a
      little more, with looser leading to keep long lines easy to track.
      rem, so it also grows with the root font-size (base.css). */
-  --measure: 40rem;
+  --measure: 45rem;
   /* Articles span this frame on wide screens: the contents rail in the
-     left margin, sidenotes in the right. */
-  --frame: min(92vw, 100rem);
+     left margin, sidenotes in the right. Widen it with --measure, so
+     the margins keep their room. */
+  --frame: min(94vw, 106rem);
   /* Figures, diagrams, wide tables and long code break out to this.
      Keep the `sizes` attribute in responsive-img.html in step. */
   --measure-wide: min(92vw, clamp(68rem, 64vw + 4rem, 84rem));
@@ -98,13 +101,13 @@
 
 @media (min-width: 1920px) {
   :root {
-    --measure: 42.5rem;
+    --measure: 47.5rem;
   }
 }
 
 @media (min-width: 2400px) {
   :root {
-    --measure: 45rem;
+    --measure: 50rem;
     --leading: 1.55;
   }
 }
