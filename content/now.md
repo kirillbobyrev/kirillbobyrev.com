@@ -18,8 +18,11 @@ Scratch)](https://www.manning.com/books/build-a-large-language-model-from-scratc
 
 ## Playing
 
-GTA 6 and Football Manager 27; chess on [Lichess](https://lichess.org/);
-Azul Duel and The Lord of the Rings: Duel for Middle-earth at the table.
+GTA 6 and Football Manager 27; chess on
+[Lichess](https://lichess.org/@/kirillbobyrev);
+[Azul Duel](https://boardgamegeek.com/boardgame/431038/azul-duel) and
+[The Lord of the Rings: Duel for Middle-earth](https://boardgamegeek.com/boardgame/421006/the-lord-of-the-rings-duel-for-middle-earth)
+at the table.
 
 ## Offline
 
