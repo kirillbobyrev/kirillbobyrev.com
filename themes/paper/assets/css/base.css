@@ -84,17 +84,23 @@ video {
   }
 }
 
+/* Every transition here runs on --transition, and the target highlight
+   is the only animation, so both are switched off by name. Not with a
+   blanket `* { transition-duration: 0.01ms }`: every element defaults to
+   `transition-property: all`, so that would give a transition to each
+   one that had none, and scripts that set a style and measure at once
+   (Mermaid lays out diagrams that way) would read the old value. */
 @media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition: 0s;
+  }
+
   html {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+  .main-content :target {
+    animation: none;
   }
 
   ::view-transition-group(*),
