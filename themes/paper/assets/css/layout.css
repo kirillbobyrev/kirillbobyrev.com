@@ -88,10 +88,12 @@
 .page-heading,
 .main-content h1 {
   margin: 0;
-  font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--text-xl);
   line-height: 1;
+  /* The text cut is spaced for reading sizes; close it up a little at
+     title size. */
+  letter-spacing: -0.01em;
   color: var(--color-heading);
   /* pretty, not balance: fill the first line and only keep a word from
      being left alone on the last, rather than halving a long title. */
