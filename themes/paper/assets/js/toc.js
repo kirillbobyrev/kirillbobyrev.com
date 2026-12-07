@@ -3,7 +3,7 @@
 // without JS; collapse it on screens too narrow for the rail. The query
 // must match the rail's in article.css.
 const toc = document.querySelector(".toc");
-const wide = matchMedia("(min-width: 76rem)");
+const wide = matchMedia("(min-width: 80rem)");
 const sync = () => {
   toc.open = wide.matches;
 };

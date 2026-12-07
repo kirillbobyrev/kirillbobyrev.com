@@ -1,5 +1,6 @@
 +++
 title = 'Kirill Bobyrev'
+tagline = 'Machine learning engineer. World models for simulation at Waymo; previously C++ tooling at Google.'
 +++
 
 ## Work

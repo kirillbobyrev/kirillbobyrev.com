@@ -6,7 +6,7 @@
         <p class="lede">{{ . }}</p>
       {{- end -}}
     </header>
-    <div class="prose">{{ .Content }}</div>
+    <div class="prose home-sections">{{ .Content }}</div>
     <div class="link-row">
       {{- $social := site.Params.social -}}
       {{- range $p := slice

@@ -26,7 +26,7 @@
   font-weight: 600;
   line-height: 1.1;
   color: var(--color-heading);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .prose h3,
@@ -37,7 +37,7 @@
   font-weight: 600;
   line-height: 1.15;
   color: var(--color-heading);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 /* At the prose size, so bold is what sets it apart. */
@@ -238,16 +238,14 @@
   background-color: var(--color-bg-hover);
 }
 
-/* GitHub-style alerts (render-blockquote.html). The color is on the rule
-   only, so every title holds AA as text. */
+/* GitHub-style alerts (render-blockquote.html): no box, just a colored
+   rule and a bold title, like a marginal mark on the page. The color is
+   on the rule only, so every title holds AA as text. */
 .callout {
   --callout-color: var(--color-rule);
   margin-block: calc(var(--rhythm) * 1.25);
-  padding: var(--space-s) var(--space-m);
-  border: 1px solid var(--color-border);
-  border-inline-start: 3px solid var(--callout-color);
-  border-radius: var(--radius);
-  background-color: var(--color-panel);
+  padding: var(--space-3xs) 0 var(--space-3xs) var(--space-l);
+  border-inline-start: 2px solid var(--callout-color);
 }
 
 .callout-note {

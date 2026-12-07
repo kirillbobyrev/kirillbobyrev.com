@@ -99,16 +99,23 @@
   color: var(--color-heading);
 }
 
-/* The rail: contents in the margin left of the reading column. Below
-   76rem it would be too narrow, so both stay in the flow. Keep the
-   breakpoint in step with toc.js. */
-@media (min-width: 76rem) {
-  /* 100% here is the reading column's width. */
+/* The rail: contents in the margin left of the reading column, starting
+   level with the title, on a hairline track that marks the section in
+   view. Below 80rem it would be too narrow, so both stay in the flow.
+   Keep the breakpoint in step with toc.js. */
+@media (min-width: 80rem) {
+  /* 100% here is the reading column's width. The article, not its body,
+     positions the rail, so the rail can start at the title. */
   .main-content {
+    position: relative;
     --rail-gap: var(--space-2xl);
     --rail-width: calc(
       (var(--frame) - 2 * var(--space-l) - 100%) / 2 - var(--rail-gap)
     );
+  }
+
+  .article-body {
+    position: static;
   }
 
   /* As tall as the article, so the sticky list can travel all of it. */
@@ -137,6 +144,38 @@
     display: none;
   }
 
+  .toc > nav > ul {
+    border-inline-start: 1px solid var(--color-border);
+  }
+
+  .toc li {
+    margin-block: 0;
+    padding-block: var(--space-3xs);
+    padding-inline-start: var(--space-s);
+  }
+
+  .toc li ul {
+    padding-inline-start: 0;
+  }
+
+  /* The marker sits on the track: back out each level's indent. */
+  .toc a[aria-current] {
+    position: relative;
+  }
+
+  .toc a[aria-current]::before {
+    content: "";
+    position: absolute;
+    inset-block: 0.1em;
+    inset-inline-start: calc(-1 * var(--space-s) - 1px);
+    width: 2px;
+    background-color: var(--color-accent);
+  }
+
+  .toc li li a[aria-current]::before {
+    inset-inline-start: calc(-2 * var(--space-s) - 1px);
+  }
+
   /* Figures and diagrams stay centered on the column. Without a
      contents rail they break out to --measure-wide (blocks.css); with
      one they grow only into the gap before it, so they never run under
@@ -155,14 +194,14 @@
 }
 
 /* Sidenotes (see _partials/sidenotes.html): each footnote's text, set in
-   the right margin level with the line that cites it. Below 84rem the
+   the right margin level with the line that cites it. Below 88rem the
    margin is too narrow for them, so they're hidden and the numbered list
    at the end of the post stands in. */
 .sidenote {
   display: none;
 }
 
-@media (min-width: 84rem) {
+@media (min-width: 88rem) {
   .prose .sidenote {
     display: block;
     float: right;
