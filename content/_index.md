@@ -21,5 +21,5 @@ to detect duplicate code in open-source projects.
 
 ## Elsewhere
 
-Football, chess, travel, and three Abyssinian cats. I speak English,
+Football, padel, chess, travel, and three Abyssinian cats. I speak English,
 Russian, and German.
