@@ -20,13 +20,13 @@ Scratch)](https://www.manning.com/books/build-a-large-language-model-from-scratc
 
 GTA 6 and Football Manager 27; chess on
 [Lichess](https://lichess.org/@/kirillbobyrev);
-[Azul Duel](https://boardgamegeek.com/boardgame/431038/azul-duel) and
+[Splendor Duel](https://boardgamegeek.com/boardgame/364073/splendor-duel) and
 [The Lord of the Rings: Duel for Middle-earth](https://boardgamegeek.com/boardgame/421006/the-lord-of-the-rings-duel-for-middle-earth)
 at the table.
 
 ## Offline
 
 Padel, football (working on first touch, turns, and striking), EPL, UCL, and
-three Abyssinian cats. Rooting for these clubs this season:
+an Abyssinian cat. Rooting for these clubs this season:
 
 {{< crests >}}
