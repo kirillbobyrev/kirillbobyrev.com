@@ -18,15 +18,15 @@ Scratch)](https://www.manning.com/books/build-a-large-language-model-from-scratc
 
 ## Playing
 
-GTA 6 and Football Manager 27; chess on
-[Lichess](https://lichess.org/@/kirillbobyrev);
-[Splendor Duel](https://boardgamegeek.com/boardgame/364073/splendor-duel) and
-[The Lord of the Rings: Duel for Middle-earth](https://boardgamegeek.com/boardgame/421006/the-lord-of-the-rings-duel-for-middle-earth)
-at the table.
+- GTA 6 and Football Manager 27.
+- Chess on [Lichess](https://lichess.org/@/kirillbobyrev).
+- At the table: [Splendor Duel](https://boardgamegeek.com/boardgame/364073/splendor-duel)
+  and [Duel for Middle-earth](https://boardgamegeek.com/boardgame/421006/the-lord-of-the-rings-duel-for-middle-earth).
 
 ## Offline
 
-Padel, football (working on first touch, turns, and striking), EPL, UCL, and
-an Abyssinian cat. Rooting for these clubs this season:
+Padel and football (working on first touch, turns, and striking); watching the
+Premier League and Champions League with an Abyssinian cat. Rooting for these
+clubs this season:
 
 {{< crests >}}

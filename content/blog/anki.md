@@ -9,13 +9,13 @@ just absorbing information - it's retaining what I've learned while continuing
 to grow. [Anki](https://apps.ankiweb.net/) has become my go-to tool for making
 learning both enjoyable and efficient.
 
-## What Makes Anki Special
+## What makes Anki special
 
 Anki isn't just another flashcard app. It's built with focus on spaced
 repetition, a learning technique that shows you material right before you're
 about to forget it. This timing makes the study sessions incredibly efficient.
 
-### Key Features
+### Key features
 
 - **Works everywhere:** Free on Windows, Mac, Linux, and Android (iOS costs
   $25). Everything syncs perfectly between devices.
@@ -28,7 +28,7 @@ about to forget it. This timing makes the study sessions incredibly efficient.
   occlusion](https://docs.ankiweb.net/editing.html#image-occlusion) make
   studying more effective.
 
-## My Experience
+## My experience
 
 I wish I'd discovered Anki during university. Now, as I refresh my math
 knowledge and work through computer science papers, it's become essential. By
@@ -39,7 +39,7 @@ Anki has a DIY feel - you won't find polished, pre-made decks for every topic.
 But this actually helps. Creating your own cards forces you to engage with the
 material more deeply, which is especially valuable for challenging subjects.
 
-## Why More People Should Know About It
+## Why more people should know about it
 
 It's surprising how few engineers know about Anki, especially compared to
 mainstream apps like Duolingo. For serious learners who want to retain
