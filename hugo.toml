@@ -7,7 +7,7 @@ enableGitInfo = true
 theme = 'paper'
 
 [params]
-  description = 'software engineering blog by Kirill Bobyrev'
+  description = 'Kirill Bobyrev: machine learning engineer working on world models at Waymo. Writing on ML, systems, and chess.'
   [params.author]
     name = 'Kirill Bobyrev'
   [params.social]
