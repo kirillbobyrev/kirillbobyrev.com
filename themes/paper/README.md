@@ -4,7 +4,7 @@ A quiet, book-like Hugo theme for
 [kirillbobyrev.com](https://kirillbobyrev.com), after
 [Tufte CSS](https://edwardtufte.github.io/tufte-css/): ink on warm paper,
 one accent color, and
-[Newsreader](https://github.com/productiontype/Newsreader) for everything but
+[Source Serif 4](https://github.com/adobe-fonts/source-serif) for everything but
 code. Hierarchy comes from weight and tone rather than many sizes: semibold
 titles, text-size everything else, muted metadata. The home page lists the
 five latest posts under its bio.

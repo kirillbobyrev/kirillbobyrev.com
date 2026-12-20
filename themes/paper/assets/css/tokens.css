@@ -1,12 +1,12 @@
 /* Design tokens.
 
-   Newsreader for everything: running text, nav, dates and titles.
+   Source Serif 4 for everything: running text, nav, dates and titles.
    JetBrains Mono only inside code. Hierarchy comes from weight and
    ink, not from many sizes or styles: titles are semibold, metadata is
    muted, and nothing outside quotes is italic.
 
    Two sizes carry the site; two more appear only inside posts:
-     --text-prose  everything: prose, nav, ledes, dates, lists, 20px
+     --text-prose  everything: prose, nav, ledes, dates, lists, 19px
      --text-xl     page and post titles, semibold
      --text-lg     post section headings (h2)
      --text-sm     dense material in posts: footnotes, captions, tables
@@ -16,14 +16,14 @@
 :root {
   color-scheme: light dark;
 
-  --font-serif: "Newsreader", "Newsreader Fallback", Georgia, serif;
+  --font-serif: "Source Serif 4", "Source Serif 4 Fallback", Georgia, serif;
   --font-mono:
     "JetBrains Mono", "SF Mono", Menlo, "Cascadia Code", "Roboto Mono",
     Consolas, monospace;
 
   --text-sm: 1rem;
-  --text-prose: 1.25rem;
-  --text-lg: 1.5625rem;
+  --text-prose: 1.1875rem;
+  --text-lg: 1.5rem;
   --text-xl: 3rem;
 
   --transition: 0.14s ease;
@@ -64,14 +64,14 @@
 
   --radius: 6px;
 
-  /* Prose line-height: longer lines need more of it, so it opens up as
-     the column widens on big monitors. */
-  --leading: 1.5;
+  /* Prose line-height: open, for the long lines of the wide column. */
+  --leading: 1.6;
 
-  /* The reading column, about 75 characters of prose. Big monitors get
-     a little more, with looser leading to keep long lines easy to
-     track. rem, so it also grows with the root font-size (base.css). */
-  --measure: 40rem;
+  /* The reading column: 40rem on small screens, growing with the
+     window to about 49rem on a 14" laptop and 52rem past that, around
+     85 characters a line. rem, so it also grows with the root
+     font-size (base.css). */
+  --measure: clamp(40rem, 30rem + 20vw, 52rem);
   /* Figures, diagrams, wide tables and long code break out to this.
      Keep the `sizes` attribute in responsive-img.html in step. */
   --measure-wide: min(92vw, clamp(68rem, 64vw + 4rem, 84rem));
@@ -86,24 +86,11 @@
   navigation: auto;
 }
 
-@media (min-width: 1920px) {
-  :root {
-    --measure: 42rem;
-  }
-}
-
-@media (min-width: 2400px) {
-  :root {
-    --measure: 44rem;
-    --leading: 1.55;
-  }
-}
-
 @media (max-width: 640px) {
   :root {
     --text-sm: 0.9375rem;
-    --text-prose: 1.125rem;
-    --text-lg: 1.375rem;
+    --text-prose: 1.0625rem;
+    --text-lg: 1.3125rem;
     --text-xl: 2.25rem;
     --space-section: 2.75rem;
     --rhythm: 1.125rem;

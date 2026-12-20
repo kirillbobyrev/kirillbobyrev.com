@@ -35,14 +35,14 @@
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
-/* Newsreader (Production Type, SIL OFL; Newsreader-OFL.txt), cut from
-   the Google Fonts variable font at its 18pt text optical size, weights
+/* Source Serif 4 (Adobe, SIL OFL; SourceSerif4-OFL.txt), cut from the
+   Google Fonts variable font at its 20pt text optical size, weights
    400-700, for everything including titles. Latin only; anything else
    falls back to Georgia. */
 
 @font-face {
-  font-family: "Newsreader";
-  src: url("/fonts/Newsreader-Text-latin.woff2") format("woff2");
+  font-family: "Source Serif 4";
+  src: url("/fonts/SourceSerif4-Text-latin.woff2") format("woff2");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -53,8 +53,8 @@
 }
 
 @font-face {
-  font-family: "Newsreader";
-  src: url("/fonts/Newsreader-Text-latin-ext.woff2") format("woff2");
+  font-family: "Source Serif 4";
+  src: url("/fonts/SourceSerif4-Text-latin-ext.woff2") format("woff2");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -65,8 +65,8 @@
 }
 
 @font-face {
-  font-family: "Newsreader";
-  src: url("/fonts/Newsreader-Text-Italic-latin.woff2") format("woff2");
+  font-family: "Source Serif 4";
+  src: url("/fonts/SourceSerif4-Text-Italic-latin.woff2") format("woff2");
   font-weight: 400 700;
   font-style: italic;
   font-display: swap;
@@ -77,8 +77,8 @@
 }
 
 @font-face {
-  font-family: "Newsreader";
-  src: url("/fonts/Newsreader-Text-Italic-latin-ext.woff2") format("woff2");
+  font-family: "Source Serif 4";
+  src: url("/fonts/SourceSerif4-Text-Italic-latin-ext.woff2") format("woff2");
   font-weight: 400 700;
   font-style: italic;
   font-display: swap;
@@ -88,34 +88,35 @@
     U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-/* Georgia scaled to Newsreader's metrics (from @capsizecss/metrics), so
-   text doesn't reflow when the web font swaps in. */
+/* Georgia scaled to Source Serif 4's metrics (from @capsizecss/metrics),
+   so text doesn't reflow when the web font swaps in. Capsize has no
+   italic metrics for either face, so the italic reuses the roman's. */
 @font-face {
-  font-family: "Newsreader Fallback";
+  font-family: "Source Serif 4 Fallback";
   src: local("Georgia");
   font-weight: 400;
-  size-adjust: 96.12%;
-  ascent-override: 76.47%;
-  descent-override: 27.57%;
+  size-adjust: 107.45%;
+  ascent-override: 96.42%;
+  descent-override: 31.18%;
   line-gap-override: 0%;
 }
 
 @font-face {
-  font-family: "Newsreader Fallback";
+  font-family: "Source Serif 4 Fallback";
   src: local("Georgia Bold"), local("Georgia-Bold");
   font-weight: 700;
-  size-adjust: 96.12%;
-  ascent-override: 76.47%;
-  descent-override: 27.57%;
+  size-adjust: 107.45%;
+  ascent-override: 96.42%;
+  descent-override: 31.18%;
   line-gap-override: 0%;
 }
 
 @font-face {
-  font-family: "Newsreader Fallback";
+  font-family: "Source Serif 4 Fallback";
   src: local("Georgia Italic"), local("Georgia-Italic");
   font-style: italic;
-  size-adjust: 88.43%;
-  ascent-override: 83.12%;
-  descent-override: 29.97%;
+  size-adjust: 107.45%;
+  ascent-override: 96.42%;
+  descent-override: 31.18%;
   line-gap-override: 0%;
 }
