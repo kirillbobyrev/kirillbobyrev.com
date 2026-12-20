@@ -4,14 +4,11 @@
   {{- /* flags (e.g. hasMath) that the head partial depends on. */ -}}
   {{- $noop := .Content -}}
   {{- partial "head.html" . -}}
-  <body class="site-body">
+  <body>
     <a href="#content" class="skip-link">Skip to content</a>
     {{- partial "header.html" . -}}
     <main id="content" class="site-container">
       {{- block "main" . }}{{ end }}
     </main>
-    {{- if .Store.Get "hasMermaid" -}}
-      {{- partial "script.html" (dict "path" "js/mermaid.js" "module" true) -}}
-    {{- end -}}
   </body>
 </html>

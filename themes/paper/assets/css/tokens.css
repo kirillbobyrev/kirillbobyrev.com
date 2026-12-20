@@ -1,35 +1,28 @@
 /* Design tokens.
 
-   Newsreader for everything: running text, nav, dates and titles.
-   JetBrains Mono only inside code. Hierarchy comes from weight and
-   ink, not from many sizes or styles: titles are semibold, metadata is
-   muted, and nothing outside quotes is italic.
+   Source Serif 4 for all text, JetBrains Mono for code. Hierarchy comes
+   from weight and tone: semibold titles, muted metadata, one text size
+   for everything else.
 
-   Two sizes carry the site; two more appear only inside posts:
-     --text-prose  everything: prose, nav, ledes, dates, lists, 20px
-     --text-xl     page and post titles, semibold
-     --text-lg     post section headings (h2)
-     --text-sm     dense material in posts: footnotes, captions, tables
+     --text-prose  all text: prose, nav, ledes, dates, lists
+     --text-xl     page and post titles
+     --text-lg     post section headings
+     --text-sm     footnotes, captions, tables
 
-   Colors follow the OS via light-dark(). Ink on a light warm ground;
-   one dark red, only on hover and marks. */
+   Colors follow the OS via light-dark(). One dark red, for hover and
+   focus only. */
 :root {
   color-scheme: light dark;
 
-  --font-serif: "Newsreader", "Newsreader Fallback", Georgia, serif;
-  --font-mono:
-    "JetBrains Mono", "SF Mono", Menlo, "Cascadia Code", "Roboto Mono",
-    Consolas, monospace;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 
   --text-sm: 1rem;
-  --text-prose: 1.25rem;
-  --text-lg: 1.5625rem;
+  --text-prose: 1.1875rem;
+  --text-lg: 1.5rem;
   --text-xl: 3rem;
+  --leading: 1.6;
 
-  --transition: 0.14s ease;
-
-  --space-3xs: 0.25rem;
-  --space-2xs: 0.375rem;
   --space-xs: 0.5rem;
   --space-s: 0.75rem;
   --space-m: 1rem;
@@ -37,78 +30,49 @@
   --space-xl: 2.25rem;
   --space-2xl: 3rem;
   --space-3xl: 4.5rem;
-  /* Between the blocks of a page: header, body, lists, footer. */
+  /* Between a page's blocks: header, body, lists, footer. */
   --space-section: 3.5rem;
-
-  /* The gap between prose blocks: about two-thirds of a line, as in
-     Tufte CSS. */
+  /* Between prose blocks. */
   --rhythm: 1.25rem;
+  /* Page edge on phones, shared by header, column and full-bleed code. */
+  --gutter: var(--space-l);
 
-  --color-bg: light-dark(#faf9f6, #161513);
-  --color-heading: light-dark(#1a1a1a, #efebe3);
-  --color-text: light-dark(#1a1a1a, #e6e2d9);
-  --color-muted: light-dark(#716b63, #a39d92);
-  --color-border: light-dark(rgba(17, 17, 17, 0.16), rgba(239, 235, 227, 0.16));
-  --color-rule: light-dark(rgba(17, 17, 17, 0.75), rgba(239, 235, 227, 0.5));
-  --color-panel: light-dark(#f1efe6, #1e1d1a);
-  --color-bg-hover: light-dark(
-    rgba(17, 17, 17, 0.05),
-    rgba(239, 235, 227, 0.05)
-  );
-  --color-accent: light-dark(#8b0000, #e0806f);
+  --color-bg: light-dark(#f4f4f2, #141414);
+  --color-text: light-dark(#1a1a1a, #e2e2df);
+  --color-heading: light-dark(#1a1a1a, #ededeb);
+  --color-muted: light-dark(#6b6a67, #9c9a96);
+  --color-border: light-dark(rgba(26, 26, 26, 0.16), rgba(237, 237, 235, 0.16));
+  --color-rule: light-dark(rgba(26, 26, 26, 0.7), rgba(237, 237, 235, 0.5));
   --color-underline: light-dark(
     rgba(26, 26, 26, 0.25),
-    rgba(239, 235, 227, 0.3)
+    rgba(237, 237, 235, 0.3)
   );
-  --color-link: var(--color-accent);
+  --color-panel: light-dark(#e9e9e6, #1e1e1d);
+  --color-accent: light-dark(#8b0000, #e0806f);
 
   --radius: 6px;
+  --transition: 0.14s ease;
 
-  /* Prose line-height: longer lines need more of it, so it opens up as
-     the column widens on big monitors. */
-  --leading: 1.5;
-
-  /* The reading column, about 75 characters of prose. Big monitors get
-     a little more, with looser leading to keep long lines easy to
-     track. rem, so it also grows with the root font-size (base.css). */
-  --measure: 40rem;
-  /* Figures, diagrams, wide tables and long code break out to this.
-     Keep the `sizes` attribute in responsive-img.html in step. */
+  /* The reading column grows with the window: 40rem on small screens,
+     about 49rem on a 14" laptop, 52rem past that. */
+  --measure: clamp(40rem, 30rem + 20vw, 52rem);
+  /* Figures, wide tables, long code and equations break out to this.
+     Keep `sizes` in responsive-img.html in step. */
   --measure-wide: min(92vw, clamp(68rem, 64vw + 4rem, 84rem));
-
-  /* Clearance above fragment targets. The header scrolls away, so this
-     is just breathing room. */
-  --header-offset: var(--space-l);
 }
 
-/* Same-site navigation crossfades. */
 @view-transition {
   navigation: auto;
-}
-
-@media (min-width: 1920px) {
-  :root {
-    --measure: 42rem;
-  }
-}
-
-@media (min-width: 2400px) {
-  :root {
-    --measure: 44rem;
-    --leading: 1.55;
-  }
 }
 
 @media (max-width: 640px) {
   :root {
     --text-sm: 0.9375rem;
-    --text-prose: 1.125rem;
-    --text-lg: 1.375rem;
+    --text-prose: 1.0625rem;
+    --text-lg: 1.3125rem;
     --text-xl: 2.25rem;
     --space-section: 2.75rem;
     --rhythm: 1.125rem;
-    /* Shared by the header row, the page column and full-bleed code, so
-       chrome and content stay flush. */
     --gutter: 1.125rem;
   }
 }

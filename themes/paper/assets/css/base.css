@@ -5,38 +5,29 @@
 }
 
 html {
-  /* 16px up to a 1600px viewport, growing to 18px by 2200px. em, so the
-     reader's browser text size still scales it. */
+  /* 16px up to a 1600px viewport, 18px by 2200px. em, so the browser's
+     text size setting still scales it. */
   font-size: clamp(1em, 0.6667em + 0.3333vw, 1.125em);
   scroll-behavior: smooth;
-  /* No sideways jump between short and long pages. */
   scrollbar-gutter: stable;
   scrollbar-color: var(--color-border) transparent;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   margin: 0;
-}
-
-img,
-svg,
-video {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-
-.site-body {
   background-color: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-serif);
   font-size: var(--text-prose);
   line-height: 1.45;
-  /* Real italic and bold faces only; never fake either. */
   font-synthesis: none;
-  font-kerning: normal;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 ::selection {
@@ -46,31 +37,55 @@ video {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-accent) 18%, transparent);
 }
 
 .skip-link {
   position: absolute;
   left: -9999px;
-  top: 0;
-  z-index: 100;
+  z-index: 1;
   padding: var(--space-xs) var(--space-m);
   background-color: var(--color-heading);
   color: var(--color-bg);
-  text-decoration: none;
 }
 
 .skip-link:focus {
   left: 0;
 }
 
-/* Fragment targets land with a little air above, and a brief highlight
-   so the eye finds them. */
-.main-content :is(h2, h3, h4) {
-  scroll-margin-block-start: var(--header-offset);
+/* Links in text: ink with a quiet underline. */
+.prose a,
+.page-footnote a {
+  color: inherit;
+  text-decoration-color: var(--color-underline);
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
 }
 
-.main-content :target {
+/* Links that are the whole item (nav, lists): no underline. */
+.site-title,
+.nav-link,
+.list-heading a,
+.post-list-entry,
+.link-row a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Every link turns red on hover. */
+a {
+  transition: color var(--transition);
+}
+
+a:hover,
+.post-list-entry:hover .post-list-title {
+  color: var(--color-accent);
+  text-decoration-color: currentColor;
+}
+
+/* Footnote and heading targets land with air above and a brief
+   highlight. */
+:target {
+  scroll-margin-block-start: var(--space-l);
   animation: target-highlight 2s ease-out;
 }
 
@@ -79,17 +94,8 @@ video {
   30% {
     background-color: color-mix(in srgb, var(--color-accent) 22%, transparent);
   }
-  100% {
-    background-color: transparent;
-  }
 }
 
-/* Every transition here runs on --transition, and the target highlight
-   is the only animation, so both are switched off by name. Not with a
-   blanket `* { transition-duration: 0.01ms }`: every element defaults to
-   `transition-property: all`, so that would give a transition to each
-   one that had none, and scripts that set a style and measure at once
-   (Mermaid lays out diagrams that way) would read the old value. */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --transition: 0s;
@@ -99,13 +105,11 @@ video {
     scroll-behavior: auto;
   }
 
-  .main-content :target {
+  :target {
     animation: none;
   }
 
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
+  ::view-transition-group(*) {
+    animation: none;
   }
 }

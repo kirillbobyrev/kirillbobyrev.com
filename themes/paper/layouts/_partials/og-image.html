@@ -1,6 +1,6 @@
 {{- /* The page's Open Graph card as (dict "url" "width" "height"), for every */ -}}
 {{- /* page with a content file. images.Text can't read woff2, so assets/fonts/ */ -}}
-{{- /* holds TTF copies of the two Newsreader cuts. */ -}}
+{{- /* holds Latin TTF instances of Source Serif 4: 60pt semibold, 16pt regular. */ -}}
 {{- $img := dict -}}
 {{- if .File -}}
   {{- /* images.Text only wraps at the image edge, so wrap the title here */ -}}
@@ -27,11 +27,11 @@
     {{- $meta = printf "%s · %s" $meta (.Date.Format "January 2006") -}}
   {{- end -}}
   {{- $base := resources.Get "images/og-base.png" -}}
-  {{- $titleFont := resources.Get "fonts/Newsreader-Display.ttf" -}}
-  {{- $metaFont := resources.Get "fonts/Newsreader-Text-Italic.ttf" -}}
+  {{- $titleFont := resources.Get "fonts/SourceSerif4-Display-Semibold.ttf" -}}
+  {{- $metaFont := resources.Get "fonts/SourceSerif4-Text-Regular.ttf" -}}
   {{- $card := $base | images.Filter
-    (images.Text $title (dict "x" 80 "y" $y "size" 72 "linespacing" 22 "color" "#111111" "font" $titleFont))
-    (images.Text $meta (dict "x" 80 "y" 474 "size" 32 "color" "#666159" "font" $metaFont))
+    (images.Text $title (dict "x" 80 "y" $y "size" 72 "linespacing" 22 "color" "#1a1a1a" "font" $titleFont))
+    (images.Text $meta (dict "x" 80 "y" 474 "size" 32 "color" "#6b6a67" "font" $metaFont))
   -}}
   {{- $name := replace (strings.Trim .RelPermalink "/") "/" "-" | default "home" -}}
   {{- $card = resources.Copy (printf "og/%s.png" $name) $card -}}

@@ -1,7 +1,7 @@
 name = "paper"
 license = "MIT"
 licenselink = "https://github.com/kirillbobyrev/kirillbobyrev.com/blob/main/LICENSE"
-description = "A quiet, book-like Hugo theme after Tufte CSS: ink on warm paper, one dark-red accent, Newsreader for text, JetBrains Mono for code."
+description = "A quiet, one-column Hugo theme: Source Serif 4 for text, JetBrains Mono for code, one dark-red accent."
 homepage = "https://github.com/kirillbobyrev/kirillbobyrev.com"
 
 [author]

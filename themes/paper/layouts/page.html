@@ -1,14 +1,14 @@
 {{- define "main" -}}
   <article class="main-content">
-    <header class="article-header">
-      <h1>{{ .Title }}</h1>
-      {{- with .Date -}}
-        <time class="article-meta" datetime="{{ .Format "2006-01-02" }}"
-          >{{ .Format "January 2, 2006" }}</time
+    <header class="page-header">
+      {{- if not .Date.IsZero -}}
+        <time class="page-meta" datetime="{{ .Date.Format "2006-01-02" }}"
+          >{{ .Date.Format "January 2, 2006" }}</time
         >
       {{- end -}}
+      <h1 class="page-heading">{{ .Title }}</h1>
       {{- with .Params.deck -}}
-        <p class="article-deck">{{ . }}</p>
+        <p class="lede">{{ . }}</p>
       {{- end -}}
     </header>
     <div class="prose">{{ .Content }}</div>

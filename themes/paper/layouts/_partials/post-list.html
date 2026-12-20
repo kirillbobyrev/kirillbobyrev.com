@@ -1,4 +1,4 @@
-{{- /* Posts as title-and-date rows. Takes "pages", and "full" for the Writing index: month dates and summaries. */ -}}
+{{- /* Posts as title-and-date rows. Takes "pages", and "full" for the Writing index, which adds summaries. */ -}}
 <ul class="post-list">
   {{- range .pages -}}
     <li>
@@ -6,7 +6,7 @@
         <span class="post-list-title">{{ .Title }}</span>
         {{- with .Date -}}
           <time class="post-list-date" datetime="{{ .Format "2006-01-02" }}"
-            >{{ .Format (cond $.full "January 2006" "2006") }}</time
+            >{{ .Format "Jan 2006" }}</time
           >
         {{- end -}}
         {{- if $.full -}}

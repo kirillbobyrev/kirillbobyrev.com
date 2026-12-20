@@ -1,13 +1,14 @@
 # paper
 
-A quiet, book-like Hugo theme for
-[kirillbobyrev.com](https://kirillbobyrev.com), after
-[Tufte CSS](https://edwardtufte.github.io/tufte-css/): ink on warm paper,
-one accent color, and
-[Newsreader](https://github.com/productiontype/Newsreader) for everything but
-code. Hierarchy comes from weight and tone rather than many sizes: semibold
-titles, text-size everything else, muted metadata. The home page lists the
-five latest posts under its bio.
+A quiet Hugo theme for [kirillbobyrev.com](https://kirillbobyrev.com): one
+column, [Source Serif 4](https://github.com/adobe-fonts/source-serif) for
+text and [JetBrains Mono](https://www.jetbrains.com/lp/mono/) for code, both
+self-hosted. Hierarchy comes from weight and tone, not decoration:
+semibold titles, muted metadata, one text size for everything else, and
+one dark red that appears only on hover and focus. Light and dark follow
+the OS.
+
+The home page shows the bio, the five latest posts and the social links.
 
 ## Content contract
 
@@ -23,7 +24,6 @@ Front matter the theme understands, beyond Hugo's standard fields:
 Site params: `[params.author]`, `[params.social]`, `params.description`, and
 `[services.googleAnalytics]` (production builds only).
 
-Markdown supports Goldmark extras (`~sub~`, `^sup^`, `==mark==`,
-`++insert++`, `~~delete~~`), `\( \)` / `\[ \]` / `$$` math, ` ```mermaid `
-diagrams, and GitHub-style alerts (`> [!NOTE]` and friends). A standalone
-image renders as a figure with its title as the caption.
+Markdown supports `\( \)` / `\[ \]` / `$$` math (KaTeX, server-side;
+its stylesheet loads only on pages with math). A standalone image renders as
+a responsive figure with its title as the caption.

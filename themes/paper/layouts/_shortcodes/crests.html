@@ -1,20 +1,18 @@
-{{- /* Decorative row of club crests, dropped inline into prose. */ -}}
-<span class="badges">
+{{- /* A row of club crests, inside prose. */ -}}
+<span class="crests">
   {{- range slice
     (dict "file" "manchester-city.svg" "name" "Manchester City")
     (dict "file" "bayern-munich.svg" "name" "Bayern Munich")
     (dict "file" "chelsea.svg" "name" "Chelsea")
     (dict "file" "barcelona.svg" "name" "Barcelona")
   -}}
-    <span class="badge" title="{{ .name }}">
-      <img
-        src="/crests/{{ .file }}"
-        alt="{{ .name }}"
-        loading="lazy"
-        decoding="async"
-        width="30"
-        height="30"
-      />
-    </span>
+    <img
+      src="/crests/{{ .file }}"
+      alt="{{ .name }}"
+      title="{{ .name }}"
+      width="64"
+      height="64"
+      loading="lazy"
+    />
   {{- end -}}
 </span>

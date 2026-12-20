@@ -1,30 +1,24 @@
 <header class="site-header">
-  <div class="header-row">
-    {{- /* No "Home" entry: the name already links there. The home page's */ -}}
-    {{- /* h1 is the name, so it's left out of the header there. */ -}}
-    {{- if not .IsHome -}}
-      <a href="/" class="site-title">{{ site.Title }}</a>
-    {{- end -}}
-    <nav aria-label="Main">
-      <ul class="nav-list">
-        {{- range site.Menus.main -}}
-          {{- /* "page" on the entry's own page, "true" anywhere under it. */ -}}
-          {{- $current := "" -}}
-          {{- if $.IsMenuCurrent "main" . -}}
-            {{- $current = "page" -}}
-          {{- else if $.HasMenuCurrent "main" . -}}
-            {{- $current = "true" -}}
-          {{- end -}}
-          <li>
-            <a
-              href="{{ .URL }}"
-              class="nav-link"
-              {{ with $current }}aria-current="{{ . }}"{{ end }}
-              >{{ .Name }}</a
-            >
-          </li>
+  <a href="/" class="site-title">{{ site.Title }}</a>
+  <nav aria-label="Main">
+    <ul class="nav-list">
+      {{- range site.Menus.main -}}
+        {{- /* "page" on the entry's own page, "true" anywhere under it. */ -}}
+        {{- $current := "" -}}
+        {{- if $.IsMenuCurrent "main" . -}}
+          {{- $current = "page" -}}
+        {{- else if $.HasMenuCurrent "main" . -}}
+          {{- $current = "true" -}}
         {{- end -}}
-      </ul>
-    </nav>
-  </div>
+        <li>
+          <a
+            href="{{ .URL }}"
+            class="nav-link"
+            {{ with $current }}aria-current="{{ . }}"{{ end }}
+            >{{ .Name }}</a
+          >
+        </li>
+      {{- end -}}
+    </ul>
+  </nav>
 </header>

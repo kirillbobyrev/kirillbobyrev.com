@@ -6,43 +6,6 @@
    reapply those after regenerating. */
 .chroma {
   color: light-dark(#212529, #e6edf3);
-  -webkit-text-size-adjust: none;
-}
-.chroma .lnlinks {
-  outline: none;
-  text-decoration: none;
-  color: inherit;
-}
-.chroma .lntd {
-  vertical-align: top;
-  padding: 0;
-  margin: 0;
-  border: 0;
-}
-.chroma .lntable {
-  border-spacing: 0;
-  padding: 0;
-  margin: 0;
-  border: 0;
-}
-.chroma .lnt {
-  white-space: pre;
-  -webkit-user-select: none;
-  user-select: none;
-  margin-right: 0.4em;
-  padding: 0 0.4em 0 0.4em;
-  color: light-dark(#7f7f7f, #737679);
-}
-.chroma .ln {
-  white-space: pre;
-  -webkit-user-select: none;
-  user-select: none;
-  margin-right: 0.4em;
-  padding: 0 0.4em 0 0.4em;
-  color: light-dark(#7f7f7f, #6e7681);
-}
-.chroma .line {
-  display: flex;
 }
 .chroma .err {
   color: light-dark(#b31d28, #f85149);

@@ -1,6 +1,5 @@
-{{- /* css.Build (esbuild) bundles main.css's @imports into one stylesheet. */ -}}
-{{- /* Targets: the first versions with light-dark(), which every color uses. */ -}}
-{{- /* /fonts/ is static, so its url()s stay as-is. */ -}}
+{{- /* css.Build (esbuild) bundles main.css's @imports. The targets are the */ -}}
+{{- /* first browsers with light-dark(), which every color uses. */ -}}
 {{- $opts := dict
   "minify" hugo.IsProduction
   "externals" (slice "/fonts/*")
@@ -11,8 +10,7 @@
     {{- /* Linked, so hugo server can hot-swap CSS edits. */ -}}
     <link rel="stylesheet" href="{{ .RelPermalink }}" />
   {{- else -}}
-    {{- /* Inlined: small enough to beat a render-blocking request, and */ -}}
-    {{- /* GitHub Pages' short cache lifetime makes caching it worth little. */ -}}
+    {{- /* Inlined: smaller than the cost of a render-blocking request. */ -}}
     <style>
       {{ .Content | safeCSS }}
     </style>
