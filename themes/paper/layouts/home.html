@@ -6,23 +6,33 @@
         <p class="lede">{{ . }}</p>
       {{- end -}}
     </header>
-    <div class="prose margin-labels">{{ .Content }}</div>
-    <div class="link-row">
-      {{- $social := site.Params.social -}}
-      {{- range $p := slice
-        (slice "GitHub" "https://github.com/%s" $social.github)
-        (slice "Twitter" "https://twitter.com/%s" $social.twitter)
-        (slice "LinkedIn" "https://linkedin.com/in/%s" $social.linkedin)
-        (slice "Instagram" "https://instagram.com/%s" $social.instagram)
-      -}}
-        {{- with index $p 2 -}}
-          <a href="{{ printf (index $p 1) . }}" class="social-link" rel="me"
-            >{{ index $p 0 }}</a
-          >
-        {{- end -}}
+    <div class="prose">{{ .Content }}</div>
+    {{- with site.GetPage "/blog" -}}
+      {{- with .RegularPages.ByDate.Reverse -}}
+        <section aria-labelledby="writing-heading">
+          <h2 class="list-heading" id="writing-heading">
+            <a href="{{ (site.GetPage "/blog").RelPermalink }}">Writing</a>
+          </h2>
+          {{- partial "post-list.html" (dict "pages" (first 5 .) "full" false) -}}
+        </section>
       {{- end -}}
-      <a href="/resume.pdf" class="social-link">Resume</a>
-    </div>
-    <p class="page-footnote">Opinions are my own, never my employer's.</p>
+    {{- end -}}
+    <footer class="page-footer">
+      <nav class="link-row" aria-label="Elsewhere">
+        {{- $social := site.Params.social -}}
+        {{- range $p := slice
+          (slice "GitHub" "https://github.com/%s" $social.github)
+          (slice "Twitter" "https://twitter.com/%s" $social.twitter)
+          (slice "LinkedIn" "https://linkedin.com/in/%s" $social.linkedin)
+          (slice "Instagram" "https://instagram.com/%s" $social.instagram)
+        -}}
+          {{- with index $p 2 -}}
+            <a href="{{ printf (index $p 1) . }}" rel="me">{{ index $p 0 }}</a>
+          {{- end -}}
+        {{- end -}}
+        <a href="/resume.pdf">Resume</a>
+      </nav>
+      <p class="page-footnote">Opinions are my own, never my employer's.</p>
+    </footer>
   </article>
 {{- end -}}

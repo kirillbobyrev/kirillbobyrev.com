@@ -2,7 +2,7 @@
    Gaps between blocks are multiples of --rhythm; tight in-group gaps
    (heading to its text, list items) use --space-*. */
 
-/* Links stay in the ink, marked by a red underline; red on hover. */
+/* Links stay in the ink, marked by a quiet underline; red on hover. */
 .prose a {
   color: inherit;
   text-decoration: underline;
@@ -14,17 +14,18 @@
 
 .prose a:hover {
   color: var(--color-link);
+  text-decoration-color: currentColor;
 }
 
-/* Headings are upright and semibold, ranked by size: article sections
-   two steps above the prose, subsections and the short sections of the
-   home page and Now one step. More air above than below, so a heading
-   belongs to the text under it. */
+/* Headings are upright and semibold. Post sections one step above the
+   prose; subsections, and the short sections of Now, at the prose size,
+   where weight alone sets them apart. More air above than below, so a
+   heading belongs to the text under it. */
 .prose h2 {
   margin: calc(var(--rhythm) * 2.5) 0 var(--space-s);
   font-size: var(--text-lg);
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.2;
   color: var(--color-heading);
   text-wrap: pretty;
 }
@@ -33,16 +34,14 @@
 .prose h4,
 .page-header + .prose h2 {
   margin: calc(var(--rhythm) * 1.5) 0 var(--space-2xs);
-  font-size: var(--text-md);
+  font-size: var(--text-prose);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: var(--leading);
   color: var(--color-heading);
   text-wrap: pretty;
 }
 
-/* At the prose size, so bold is what sets it apart. */
 .prose h4 {
-  font-size: var(--text-prose);
   font-weight: 700;
 }
 
@@ -69,11 +68,13 @@
   hanging-punctuation: first last;
 }
 
-/* Hyphenation needs html[lang]. */
+/* Hyphenation needs html[lang]. Only long words break, and not
+   near their ends, so a narrow column isn't a ladder of hyphens. */
 .prose p,
 .prose li {
   text-wrap: pretty;
   hyphens: auto;
+  hyphenate-limit-chars: 10 4 4;
 }
 
 .prose ol,
@@ -102,9 +103,9 @@
   margin: calc(var(--rhythm) * 1.5) 0;
   padding-inline-start: var(--space-l);
   border-inline-start: 1.5px solid var(--color-rule);
-  font-size: var(--text-md);
+  font-size: var(--text-prose);
   font-style: italic;
-  line-height: 1.35;
+  line-height: var(--leading);
   color: var(--color-heading);
   hanging-punctuation: first last;
 }
@@ -170,7 +171,7 @@
 
 .prose .footnotes {
   margin-block-start: calc(var(--rhythm) * 2.5);
-  font-size: var(--text-base);
+  font-size: var(--text-sm);
   line-height: 1.4;
   color: var(--color-muted);
 }
@@ -203,7 +204,7 @@
 .prose table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--text-base);
+  font-size: var(--text-sm);
   line-height: 1.35;
 }
 
