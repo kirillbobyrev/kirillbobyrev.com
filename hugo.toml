@@ -37,6 +37,7 @@ theme = 'paper'
   [services.googleAnalytics]
     id = 'G-RHCZGDQQJR'
 
-# Scripts are already minified by js.Build; re-minifying broke them.
+# Inline scripts are minified by js.Build. Hugo's HTML minifier minifying
+# them again reorders declarations and breaks them.
 [minify]
   disableJS = true

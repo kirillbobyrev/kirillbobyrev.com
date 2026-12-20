@@ -1,22 +1,15 @@
-/* Things you look at rather than read: figures, code, math.
-   They grow past the reading column, up to --measure-wide. */
+/* Things you look at rather than read: figures, code, math. They may
+   grow past the reading column, up to --measure-wide. */
 
-/* Figures take only the room their image needs: its natural width (the
-   width attribute from responsive-img.html), scaled down past
-   --measure-wide, centered on the column like tables. At
-   least the column wide, so a caption under a small (or not yet loaded)
-   image still wraps at the text's measure. */
+/* A figure is as wide as its image (scaled down past --measure-wide)
+   and at least the column, centered on it. */
 .figure-block {
   width: max-content;
   min-width: 100%;
   max-width: var(--measure-wide);
-  margin-block: var(--rhythm);
-  margin-inline: 0;
-  margin-inline-start: 50%;
+  margin-block: calc(var(--rhythm) * 1.5);
+  margin-inline: 50% 0;
   translate: -50% 0;
-}
-
-.figure-block {
   text-align: center;
 }
 
@@ -34,9 +27,8 @@
   color: var(--color-muted);
 }
 
-/* The panel's tint alone sets code apart; no outline. */
 .highlight {
-  margin-block: calc(var(--rhythm) * 1.25);
+  margin-block: calc(var(--rhythm) * 1.5);
   border-radius: var(--radius);
   background-color: var(--color-panel);
 }
@@ -44,36 +36,31 @@
 .highlight pre {
   margin: 0;
   padding: var(--space-m);
-  font-family: var(--font-mono);
+  overflow-x: auto;
   font-size: 0.875rem;
   line-height: 1.6;
   tab-size: 4;
-  overflow-x: auto;
-  scrollbar-width: thin;
 }
 
-/* JetBrains Mono's x-height is larger than Source Serif's, so inline
-   code is set below the text size to sit level with it. */
-code:not(pre code) {
-  background-color: var(--color-panel);
-  color: var(--color-heading);
-  padding: 0.05em 0.3em;
-  border-radius: 3px;
-  font-size: 0.82em;
+code {
   font-family: var(--font-mono);
 }
 
-/* KaTeX: long display equations scroll instead of overflowing. */
+/* Set below the text size: JetBrains Mono's x-height is larger. */
+:not(pre) > code {
+  padding: 0.05em 0.3em;
+  border-radius: 3px;
+  background-color: var(--color-panel);
+  font-size: 0.82em;
+}
+
 .katex-display {
   overflow-x: auto;
   overflow-y: hidden;
-  padding-block: var(--space-3xs);
 }
 
-/* Past phones, a code block or equation too long for the column grows
-   to fit before it scrolls: code rightward only, keeping its left edge
-   on the prose; equations around their center, like tables. .prose
-   outranks KaTeX's own margin. */
+/* Past phones, long code grows rightward and long equations grow
+   around their center before either scrolls. */
 @media (min-width: 641px) {
   .highlight {
     width: max-content;
@@ -90,8 +77,8 @@ code:not(pre code) {
   }
 }
 
+/* Full-bleed on phones. */
 @media (max-width: 640px) {
-  /* Full-bleed on phones, so no corners. */
   .highlight {
     margin-inline: calc(var(--gutter) * -1);
     border-radius: 0;

@@ -2,17 +2,19 @@
   <article class="main-content">
     <header class="page-header">
       {{- if not .Lastmod.IsZero -}}
-        <div class="page-eyebrow">
+        <p class="page-meta">
           Updated
           <time datetime="{{ .Lastmod.Format "2006-01-02" }}"
             >{{ .Lastmod.Format "January 2006" }}</time
           >
-        </div>
+        </p>
       {{- end -}}
       <h1 class="page-heading">{{ .Title }}</h1>
-      <p class="lede">{{ .Description }}</p>
+      {{- with .Description -}}
+        <p class="lede">{{ . }}</p>
+      {{- end -}}
     </header>
-    <div class="prose">{{ .Content }}</div>
+    <div class="prose prose-short">{{ .Content }}</div>
     <footer class="page-footer">
       <p class="page-footnote">
         Inspired by <a href="https://nownownow.com/about">nownownow.com</a>

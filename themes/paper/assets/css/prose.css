@@ -1,165 +1,86 @@
-/* Markdown content: text, lists, quotes, footnotes, tables, alerts.
-   Gaps between blocks are multiples of --rhythm; tight in-group gaps
-   (heading to its text, list items) use --space-*. */
-
-/* Links stay in the ink, marked by a quiet underline; red on hover. */
-.prose a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--color-underline);
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.18em;
-  transition: color var(--transition);
-}
-
-.prose a:hover {
-  color: var(--color-link);
-  text-decoration-color: currentColor;
-}
-
-/* Headings are upright and semibold. Post sections one step above the
-   prose; subsections, and the short sections of Now, at the prose size,
-   where weight alone sets them apart. More air above than below, so a
-   heading belongs to the text under it. */
-.prose h2 {
-  margin: calc(var(--rhythm) * 2.5) 0 var(--space-s);
-  font-size: var(--text-lg);
-  font-weight: 600;
-  line-height: 1.2;
-  color: var(--color-heading);
-  text-wrap: pretty;
-}
-
-.prose h3,
-.prose h4,
-.page-header + .prose h2 {
-  margin: calc(var(--rhythm) * 1.5) 0 var(--space-2xs);
-  font-size: var(--text-prose);
-  font-weight: 600;
-  line-height: var(--leading);
-  color: var(--color-heading);
-  text-wrap: pretty;
-}
-
-.prose h4 {
-  font-weight: 700;
-}
-
-.page-header + .prose > h2:first-child {
-  margin-block-start: 0;
-}
-
-/* Otherwise the next block's --rhythm margin wins the collapse. */
-.prose h2 + :is(p, ul, ol) {
-  margin-block-start: var(--space-s);
-}
-
-.prose h3 + :is(p, ul, ol) {
-  margin-block-start: var(--space-xs);
-}
-
-.prose p {
+/* Markdown content. Blocks are --rhythm apart; a heading has more air
+   above than below, so it belongs to the text under it. */
+.prose :is(p, ul, ol, blockquote) {
   margin-block: var(--rhythm);
-  font-size: var(--text-prose);
   line-height: var(--leading);
-  color: var(--color-text);
   hanging-punctuation: first last;
 }
 
-/* Hyphenation needs html[lang]. Only long words break, and not
-   near their ends, so a narrow column isn't a ladder of hyphens. */
-.prose p,
-.prose li {
+.prose :is(p, li) {
   text-wrap: pretty;
   hyphens: auto;
   hyphenate-limit-chars: 10 4 4;
 }
 
-.prose ol,
-.prose ul {
-  margin-block: var(--rhythm);
+.prose :is(h2, h3) {
+  margin: calc(var(--rhythm) * 2.25) 0 var(--space-s);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-heading);
+  text-wrap: pretty;
+}
+
+.prose h2 {
+  font-size: var(--text-lg);
+}
+
+.prose h3,
+.prose-short h2 {
+  margin-block-start: calc(var(--rhythm) * 1.75);
+  font-size: inherit;
+}
+
+.prose :is(h2, h3) + * {
+  margin-block-start: 0;
+}
+
+.prose :is(strong, b) {
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.prose :is(ul, ol) {
   padding-inline-start: 1.25em;
 }
 
-/* disc at every level, not circles for nested lists. */
-.prose ul {
-  list-style: disc;
+.prose li + li {
+  margin-block-start: 0.35em;
 }
 
 .prose li::marker {
   color: var(--color-muted);
 }
 
-/* Sized on the item, so footnotes' <ol> keeps its smaller size. */
-.prose li {
-  margin-block: 0.35em;
-  font-size: var(--text-prose);
-  line-height: var(--leading);
-}
-
 .prose blockquote {
-  margin: calc(var(--rhythm) * 1.5) 0;
+  margin-inline: 0;
   padding-inline-start: var(--space-l);
-  border-inline-start: 1.5px solid var(--color-rule);
-  font-size: var(--text-prose);
+  border-inline-start: 2px solid var(--color-rule);
   font-style: italic;
-  line-height: var(--leading);
-  color: var(--color-heading);
-  hanging-punctuation: first last;
 }
 
-.prose blockquote p {
-  margin: 0;
-  font-size: inherit;
-  line-height: inherit;
-  color: inherit;
+.prose blockquote > * {
+  margin-block: 0;
 }
 
 .prose hr {
+  margin-block: calc(var(--rhythm) * 1.5);
   border: 0;
   border-top: 1px solid var(--color-border);
-  margin-block: var(--rhythm);
 }
 
-.prose dl {
-  margin-block: var(--rhythm);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-m);
-}
-
-.prose dt {
-  font-weight: 700;
-  color: var(--color-heading);
-}
-
-.prose dd {
-  margin: var(--space-3xs) 0 0;
-  font-size: var(--text-prose);
-  line-height: var(--leading);
-}
-
-.prose :is(strong, b) {
-  font-weight: 700;
-  color: var(--color-heading);
-}
-
-/* Footnote refs without opening up the line. */
 .prose :is(sup, sub) {
   font-size: 0.75em;
   line-height: 0;
 }
 
 .prose .footnote-ref {
-  text-decoration: none;
-  font-variant-numeric: tabular-nums;
   padding-inline: 0.1em;
+  text-decoration: none;
 }
 
 .prose .footnotes {
   margin-block-start: calc(var(--rhythm) * 2.5);
   font-size: var(--text-sm);
-  line-height: 1.4;
   color: var(--color-muted);
 }
 
@@ -169,35 +90,30 @@
 }
 
 .prose .footnotes :is(p, li) {
-  font-size: inherit;
-  color: inherit;
-  margin-block: var(--space-2xs);
+  margin-block: var(--space-xs);
 }
 
 /* Tables size to their content: at least the column, at most
-   --measure-wide, centered on the column (start at its midpoint, pull
-   back half the table's width), scrolling only past that. */
+   --measure-wide, centered on the column, scrolling past that. */
 .table-wrapper {
   width: max-content;
   min-width: 100%;
   max-width: var(--measure-wide);
-  margin-block: var(--rhythm);
+  margin-block: calc(var(--rhythm) * 1.5);
   margin-inline-start: 50%;
   translate: -50% 0;
   overflow-x: auto;
-  scrollbar-width: thin;
 }
 
 .prose table {
   width: 100%;
   border-collapse: collapse;
   font-size: var(--text-sm);
-  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Gutters split between neighbours; outer cells flush with the column. */
 .prose :is(th, td) {
-  padding-inline: var(--space-s);
+  padding: var(--space-s);
   border-block-end: 1px solid var(--color-border);
 }
 
@@ -210,53 +126,34 @@
 }
 
 .prose th {
-  padding-block: 0 var(--space-xs);
-  text-align: left;
+  padding-block-start: 0;
   font-weight: 400;
-  color: var(--color-muted);
+  text-align: start;
   vertical-align: bottom;
+  color: var(--color-muted);
   border-block-end-color: var(--color-rule);
 }
 
-.prose td {
-  padding-block: var(--space-s);
-}
-
-.prose tbody tr:hover td {
-  background-color: var(--color-bg-hover);
-}
-
 /* The {{< crests >}} shortcode. */
-.badges {
+.crests {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-l);
   margin-block: var(--space-l);
 }
 
-.badge {
-  display: inline-block;
-  line-height: 0;
-  filter: saturate(0.7);
-}
-
-.badge img {
-  width: 5rem;
-  height: 5rem;
+.crests img {
+  width: 4rem;
+  height: 4rem;
   object-fit: contain;
 }
 
 @media (max-width: 640px) {
-  .prose h2 {
-    margin-block-start: calc(var(--rhythm) * 2);
-  }
-
-  .badges {
-    flex-wrap: wrap;
+  .crests {
     gap: var(--space-m);
   }
 
-  .badge img {
+  .crests img {
     width: 3rem;
     height: 3rem;
   }

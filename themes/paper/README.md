@@ -1,13 +1,14 @@
 # paper
 
-A quiet, book-like Hugo theme for
-[kirillbobyrev.com](https://kirillbobyrev.com), after
-[Tufte CSS](https://edwardtufte.github.io/tufte-css/): ink on warm paper,
-one accent color, and
-[Source Serif 4](https://github.com/adobe-fonts/source-serif) for everything but
-code. Hierarchy comes from weight and tone rather than many sizes: semibold
-titles, text-size everything else, muted metadata. The home page lists the
-five latest posts under its bio.
+A quiet Hugo theme for [kirillbobyrev.com](https://kirillbobyrev.com): one
+column, [Source Serif 4](https://github.com/adobe-fonts/source-serif) for
+text and [JetBrains Mono](https://www.jetbrains.com/lp/mono/) for code, both
+self-hosted. Hierarchy comes from weight and tone, not decoration:
+semibold titles, muted metadata, one text size for everything else, and
+one dark red that appears only on hover and focus. Light and dark follow
+the OS.
+
+The home page shows the bio, the five latest posts and the social links.
 
 ## Content contract
 

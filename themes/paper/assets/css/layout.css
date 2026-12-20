@@ -1,76 +1,46 @@
-/* Site chrome and page structure: the header row, page titles, the
-   post lists, the links row. Every page is one column; a page's blocks
-   (header, body, lists, footer) are --space-section apart. */
+/* Site chrome and page structure. Every page is one column: a header
+   (meta line, title, lede), then blocks --space-section apart. */
+.site-header,
 .site-container {
   max-width: var(--measure);
   margin-inline: auto;
   padding-inline: var(--space-l);
-  padding-block-end: var(--space-3xl);
   box-sizing: content-box;
 }
 
-/* No bar: the name and nav sit on the reading column's edges and scroll
-   away with the page. */
 .site-header {
-  max-width: var(--measure);
-  margin-inline: auto;
-  padding: var(--space-xl) var(--space-l) 0;
-  box-sizing: content-box;
-}
-
-.header-row {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
   flex-wrap: wrap;
+  align-items: baseline;
   gap: var(--space-xs) var(--space-l);
-  font-size: var(--text-prose);
+  padding-block-start: var(--space-xl);
 }
 
-/* The name, semibold like the page titles it links back to. */
 .site-title {
-  color: var(--color-heading);
   font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color var(--transition);
-}
-
-.site-title:hover {
-  color: var(--color-link);
-}
-
-/* The home page's h1 is the name, so the header there is nav only. */
-.header-row:not(:has(.site-title)) {
-  justify-content: flex-end;
+  color: var(--color-heading);
 }
 
 .nav-list {
   display: flex;
-  align-items: baseline;
   gap: var(--space-l);
-  list-style: none;
-  margin: 0;
+  margin: 0 0 0 auto;
   padding: 0;
-  white-space: nowrap;
+  list-style: none;
 }
 
-/* Muted; the current page in the ink. Colour alone marks it. */
 .nav-link {
   color: var(--color-muted);
-  text-decoration: none;
-  transition: color var(--transition);
-}
-
-.nav-link:hover {
-  color: var(--color-link);
 }
 
 .nav-link[aria-current] {
   color: var(--color-heading);
 }
 
-/* Home, Now, Writing, 404. */
+.site-container {
+  padding-block-end: var(--space-3xl);
+}
+
 .main-content {
   display: flex;
   flex-direction: column;
@@ -78,44 +48,33 @@
 }
 
 .page-header {
-  margin-block-start: calc(var(--space-3xl) * 1.4);
   display: flex;
   flex-direction: column;
-  gap: var(--space-m);
+  gap: var(--space-xs);
+  margin-block-start: 6.25rem;
 }
 
-/* Muted metadata at the text size: Now's "Updated" line. */
-.page-eyebrow {
-  margin-block-end: calc(var(--space-m) * -0.5);
-  font-size: var(--text-prose);
+.page-meta,
+.lede {
   color: var(--color-muted);
+  text-wrap: pretty;
 }
 
-.page-heading,
-.main-content h1 {
+.page-heading {
   margin: 0;
-  font-weight: 600;
   font-size: var(--text-xl);
+  font-weight: 600;
   line-height: 1.05;
-  /* The text cut is spaced for reading sizes; close it up a touch at
-     title size. */
   letter-spacing: -0.01em;
   color: var(--color-heading);
-  /* pretty, not balance: fill the first line and only keep a word from
-     being left alone on the last, rather than halving a long title. */
   text-wrap: pretty;
 }
 
-/* The line under a title: same size as the text, set apart by tone. */
 .lede {
-  margin: 0;
-  font-size: var(--text-prose);
-  line-height: 1.45;
-  color: var(--color-muted);
-  text-wrap: pretty;
+  margin: var(--space-xs) 0 0;
 }
 
-/* The page body owns no outer margins; the flex gap spaces it. */
+/* The flex gap spaces the body; its own outer margins would add to it. */
 .main-content > .prose > :first-child {
   margin-block-start: 0;
 }
@@ -124,100 +83,61 @@
   margin-block-end: 0;
 }
 
-/* A list's heading: the text size, semibold. */
 .list-heading {
-  margin: 0 0 var(--space-xs);
-  font-size: var(--text-prose);
+  margin: 0 0 var(--space-s);
+  font-size: inherit;
   font-weight: 600;
-  line-height: 1.3;
   color: var(--color-heading);
 }
 
-.list-heading a {
-  color: inherit;
-  text-decoration: none;
-  transition: color var(--transition);
-}
-
-.list-heading a:hover {
-  color: var(--color-link);
-}
-
-/* Posts as a list: title and date on one baseline, the summary (on the
-   Writing index) muted under it. Space alone separates entries, no
-   rules; one size throughout. Stacked on phones. */
+/* Posts: title and date on one baseline, the summary muted under it. */
 .post-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-s);
-  font-size: var(--text-prose);
-  line-height: 1.4;
+  gap: var(--space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .post-list-entry {
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: baseline;
-  gap: 0 var(--space-l);
-  text-decoration: none;
-  color: inherit;
+  column-gap: var(--space-l);
 }
 
 .post-list-title {
   color: var(--color-heading);
   text-wrap: pretty;
-  transition: color var(--transition);
 }
 
-.post-list-entry:hover .post-list-title {
-  color: var(--color-link);
+.post-list-date,
+.post-list-deck {
+  color: var(--color-muted);
 }
 
-/* Even figures: the dates read as a column. */
 .post-list-date {
   font-variant-numeric: tabular-nums;
-  color: var(--color-muted);
   white-space: nowrap;
 }
 
 .post-list-deck {
   grid-column: 1 / -1;
-  color: var(--color-muted);
   text-wrap: pretty;
 }
 
-/* The writing index spaces its entries wider, for the summaries. */
-.post-list:has(.post-list-deck) {
-  gap: var(--space-l);
-}
-
-/* The last block: the links row and a muted line. */
 .page-footer {
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
-  font-size: var(--text-prose);
 }
 
-/* Plain links in the ink, spaced apart: no slashes, no underlines. */
 .link-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-2xs) var(--space-l);
-}
-
-.link-row a {
+  gap: var(--space-xs) var(--space-l);
   color: var(--color-heading);
-  text-decoration: none;
-  transition: color var(--transition);
-}
-
-.link-row a:hover {
-  color: var(--color-link);
 }
 
 .page-footnote {
@@ -225,22 +145,9 @@
   color: var(--color-muted);
 }
 
-.page-footnote a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--color-underline);
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.18em;
-  transition: color var(--transition);
-}
-
-.page-footnote a:hover {
-  color: var(--color-link);
-}
-
 @media (max-width: 640px) {
-  .site-container,
-  .site-header {
+  .site-header,
+  .site-container {
     padding-inline: var(--gutter);
   }
 
@@ -248,11 +155,12 @@
     padding-block-start: var(--space-m);
   }
 
-  .nav-list {
-    gap: var(--space-m);
+  .nav-list,
+  .link-row {
+    column-gap: var(--space-m);
   }
 
-  /* 44px touch targets without growing the header row. */
+  /* 44px touch targets without growing the header. */
   .site-title,
   .nav-link {
     position: relative;
@@ -270,19 +178,5 @@
 
   .page-header {
     margin-block-start: var(--space-2xl);
-  }
-
-  .link-row {
-    column-gap: var(--space-m);
-  }
-
-  /* With summaries, the date goes above the title; bare rows keep the
-     year at the end of the line. */
-  .post-list:has(.post-list-deck) .post-list-entry {
-    grid-template-columns: 1fr;
-  }
-
-  .post-list:has(.post-list-deck) .post-list-date {
-    order: -1;
   }
 }

@@ -1,8 +1,6 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  {{- /* Preload the roman every page paints above the fold. The other */ -}}
-  {{- /* faces load on demand. */ -}}
   <link
     rel="preload"
     href="/fonts/SourceSerif4-Text-latin.woff2"
@@ -11,18 +9,12 @@
     crossorigin
   />
   {{- $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) -}}
-  {{- $desc := .Description | default site.Params.description -}}
   <title>{{ $title }}</title>
-  <meta name="description" content="{{ $desc }}" />
+  <meta
+    name="description"
+    content="{{ .Description | default site.Params.description }}"
+  />
   <meta name="author" content="{{ site.Params.author.name }}" />
-  {{- partial "social-meta.html" . -}}
-  {{- partial "schema.html" . -}}
-  {{- /* Guard analytics so local `hugo server` sessions don't pollute stats. */ -}}
-  {{- if hugo.IsProduction -}}
-    {{- with site.Config.Services.GoogleAnalytics.ID -}}
-      {{- partial "script.html" (dict "path" "js/analytics.js" "params" (dict "id" .)) -}}
-    {{- end -}}
-  {{- end -}}
   <link rel="canonical" href="{{ .Permalink }}" />
   <link
     rel="alternate"
@@ -30,7 +22,9 @@
     href="{{ "index.xml" | absURL }}"
     title="{{ site.Title }}"
   />
-  {{- /* Kept in sync with --color-bg in tokens.css by hand - browser chrome can't read a CSS custom property. */ -}}
+  {{- partial "social-meta.html" . -}}
+  {{- partial "schema.html" . -}}
+  {{- /* --color-bg from tokens.css: browser chrome can't read CSS variables. */ -}}
   <meta
     name="theme-color"
     media="(prefers-color-scheme: light)"
@@ -41,15 +35,13 @@
     media="(prefers-color-scheme: dark)"
     content="#161513"
   />
-  {{- /* The SVG favicon carries its own background and follows the OS theme; */ -}}
-  {{- /* the light PNGs are for older browsers and home-screen icons. */ -}}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
-  <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   {{- partialCached "css.html" . -}}
-  {{- /* Fetch a same-site page's HTML as soon as a reader shows intent */ -}}
-  {{- /* (hovers a link, or starts a tap), so it's already here on click. */ -}}
+  {{- if .Store.Get "hasMath" -}}
+    {{- partialCached "math.html" . -}}
+  {{- end -}}
+  {{- /* Prefetch a same-site page as soon as a reader hovers or taps its link. */ -}}
   <script type="speculationrules">
     {
       "prefetch": [
@@ -65,8 +57,16 @@
       ]
     }
   </script>
-  {{- if .Store.Get "hasMath" -}}
-    {{- partialCached "math.html" . -}}
+  {{- /* Production only, so local previews don't count as visits. */ -}}
+  {{- if hugo.IsProduction -}}
+    {{- with site.Config.Services.GoogleAnalytics.ID -}}
+      {{- $opts := dict "minify" true "params" (dict "id" .) -}}
+      {{- with resources.Get "js/analytics.js" | js.Build $opts -}}
+        <script>
+          {{ .Content | safeJS }}
+        </script>
+      {{- end -}}
+    {{- end -}}
   {{- end -}}
   {{ hugo.Generator }}
 </head>
