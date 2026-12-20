@@ -37,21 +37,21 @@
   margin: 0;
   padding: var(--space-m);
   overflow-x: auto;
-  font-size: 0.875rem;
   line-height: 1.6;
   tab-size: 4;
 }
 
+/* Set below the text size, inline and in blocks alike: JetBrains Mono's
+   x-height is larger. */
 code {
   font-family: var(--font-mono);
+  font-size: 0.82em;
 }
 
-/* Set below the text size: JetBrains Mono's x-height is larger. */
 :not(pre) > code {
   padding: 0.05em 0.3em;
-  border-radius: 3px;
+  border-radius: calc(var(--radius) / 2);
   background-color: var(--color-panel);
-  font-size: 0.82em;
 }
 
 .katex-display {

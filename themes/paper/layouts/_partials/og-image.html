@@ -31,7 +31,7 @@
   {{- $metaFont := resources.Get "fonts/SourceSerif4-Text-Regular.ttf" -}}
   {{- $card := $base | images.Filter
     (images.Text $title (dict "x" 80 "y" $y "size" 72 "linespacing" 22 "color" "#1a1a1a" "font" $titleFont))
-    (images.Text $meta (dict "x" 80 "y" 474 "size" 32 "color" "#716b63" "font" $metaFont))
+    (images.Text $meta (dict "x" 80 "y" 474 "size" 32 "color" "#6b6a67" "font" $metaFont))
   -}}
   {{- $name := replace (strings.Trim .RelPermalink "/") "/" "-" | default "home" -}}
   {{- $card = resources.Copy (printf "og/%s.png" $name) $card -}}

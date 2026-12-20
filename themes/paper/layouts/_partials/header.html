@@ -1,8 +1,5 @@
 <header class="site-header">
-  {{- /* The home page's title is the name, so the header there is nav only. */ -}}
-  {{- if not .IsHome -}}
-    <a href="/" class="site-title">{{ site.Title }}</a>
-  {{- end -}}
+  <a href="/" class="site-title">{{ site.Title }}</a>
   <nav aria-label="Main">
     <ul class="nav-list">
       {{- range site.Menus.main -}}
