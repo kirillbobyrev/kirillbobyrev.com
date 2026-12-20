@@ -1,8 +1,7 @@
 name: Setup Hugo
 description: >-
   Install the pinned Hugo release binary, checksum-verified.
-  The single source of truth for the Hugo version in CI; keep
-  .devcontainer/devcontainer.json in sync when bumping.
+  The single source of truth for the Hugo version.
 
 inputs:
   version:
