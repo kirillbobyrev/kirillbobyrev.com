@@ -1,5 +1,6 @@
 {{- /* A wide table scrolls inside its wrapper, so the wrapper takes */ -}}
 {{- /* keyboard focus; role and a numbered label name it for screen readers. */ -}}
+{{- /* Column alignment from the Markdown becomes a class (prose.css). */ -}}
 <div
   class="table-wrapper"
   tabindex="0"
@@ -16,9 +17,7 @@
         <tr>
           {{- range . }}
             <th
-              {{- with .Alignment -}}
-                {{ printf " style=%q" (printf "text-align: %s" .) | safeHTMLAttr }}
-              {{- end -}}
+              {{ with .Alignment }}class="align-{{ . }}"{{ end }}
             >
               {{- .Text -}}
             </th>
@@ -31,9 +30,7 @@
         <tr>
           {{- range . }}
             <td
-              {{- with .Alignment -}}
-                {{ printf " style=%q" (printf "text-align: %s" .) | safeHTMLAttr }}
-              {{- end -}}
+              {{ with .Alignment }}class="align-{{ . }}"{{ end }}
             >
               {{- .Text -}}
             </td>

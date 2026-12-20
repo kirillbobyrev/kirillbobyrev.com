@@ -1,5 +1,5 @@
 {{- define "main" -}}
-  <article class="main-content">
+  <div class="main-content">
     <header class="page-header">
       <h1 class="page-heading">{{ .Title }}</h1>
       {{- with .Description -}}
@@ -7,5 +7,5 @@
       {{- end -}}
     </header>
     {{- partial "post-list.html" (dict "pages" .Pages.ByDate.Reverse "full" true) -}}
-  </article>
+  </div>
 {{- end -}}

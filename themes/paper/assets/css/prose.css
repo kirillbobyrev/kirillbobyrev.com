@@ -12,7 +12,7 @@
   hyphenate-limit-chars: 10 4 4;
 }
 
-.prose :is(h2, h3) {
+.prose :is(h2, h3, h4) {
   margin: calc(var(--rhythm) * 2.25) 0 var(--space-s);
   font-weight: 600;
   line-height: 1.25;
@@ -24,13 +24,13 @@
   font-size: var(--text-lg);
 }
 
-.prose h3,
+.prose :is(h3, h4),
 .prose-short h2 {
   margin-block-start: calc(var(--rhythm) * 1.75);
   font-size: inherit;
 }
 
-.prose :is(h2, h3) + * {
+.prose :is(h2, h3, h4) + * {
   margin-block-start: 0;
 }
 
@@ -123,6 +123,14 @@
 
 .prose :is(th, td):last-child {
   padding-inline-end: 0;
+}
+
+.prose .align-center {
+  text-align: center;
+}
+
+.prose .align-right {
+  text-align: end;
 }
 
 .prose th {

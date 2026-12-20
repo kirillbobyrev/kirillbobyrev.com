@@ -14,8 +14,8 @@
     "publisher" (dict "@type" "Person" "name" $author)
     "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
   -}}
-  {{- with .Description | default .Summary -}}
-    {{ $data = merge $data (dict "description" .) }}
+  {{- with .Description -}}
+    {{- $data = merge $data (dict "description" .) -}}
   {{- end -}}
   {{- with (partialCached "og-image.html" . .RelPermalink).url -}}
     {{- $data = merge $data (dict "image" .) -}}
