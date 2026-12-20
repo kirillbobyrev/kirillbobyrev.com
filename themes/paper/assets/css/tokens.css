@@ -1,25 +1,18 @@
 /* Design tokens.
 
-   Newsreader for everything: running text, nav, dates and titles, all
-   in its one text cut. JetBrains Mono only inside code. Titles are
-   regular-weight, section headings semibold; italics are kept for the
-   quiet meta lines (dates, captions, footnotes), never headings.
+   Newsreader for everything: running text, nav, dates and titles.
+   JetBrains Mono only inside code. Hierarchy comes from weight and
+   ink, not from many sizes or styles: titles are semibold, metadata is
+   muted, and nothing outside quotes is italic.
 
-   Sizes follow one modular scale, a major third (1.25) up and down from
-   the prose size, so every step is the same visual distance from the
-   next. Each has one job:
-     --text-sm     captions, footnotes (one step down)
-     --text-base   interface text: nav, dates, meta, tables
-                   (half a step down)
-     --text-prose  running prose, 20px.
-     --text-md     subheads, the lede and deck, Writing-index titles
-                   (one step up)
-     --text-lg     article h2 (two steps up)
-     --text-xl     every h1 (four steps up on desktop; less on phones,
-                   where the scale tightens to 1.2)
+   Two sizes carry the site; two more appear only inside posts:
+     --text-prose  everything: prose, nav, ledes, dates, lists, 20px
+     --text-xl     page and post titles, semibold
+     --text-lg     post section headings (h2)
+     --text-sm     dense material in posts: footnotes, captions, tables
 
-   Colors follow the OS via light-dark(). Ink on warm paper, one dark red
-   used only for link underlines, hover and marks. */
+   Colors follow the OS via light-dark(). Ink on a light warm ground;
+   one dark red, only on hover and marks. */
 :root {
   color-scheme: light dark;
 
@@ -29,11 +22,9 @@
     Consolas, monospace;
 
   --text-sm: 1rem;
-  --text-base: 1.125rem;
   --text-prose: 1.25rem;
-  --text-md: 1.5625rem;
-  --text-lg: 1.953rem;
-  --text-xl: clamp(2.441rem, 1.8rem + 1.5vw, 3.052rem);
+  --text-lg: 1.5625rem;
+  --text-xl: 3rem;
 
   --transition: 0.14s ease;
 
@@ -46,15 +37,17 @@
   --space-xl: 2.25rem;
   --space-2xl: 3rem;
   --space-3xl: 4.5rem;
+  /* Between the blocks of a page: header, body, lists, footer. */
+  --space-section: 3.5rem;
 
   /* The gap between prose blocks: about two-thirds of a line, as in
      Tufte CSS. */
   --rhythm: 1.25rem;
 
-  --color-bg: light-dark(#f8f7f3, #161513);
-  --color-heading: light-dark(#111111, #efebe3);
-  --color-text: light-dark(#111111, #e6e2d9);
-  --color-muted: light-dark(#666159, #a39d92);
+  --color-bg: light-dark(#faf9f6, #161513);
+  --color-heading: light-dark(#1a1a1a, #efebe3);
+  --color-text: light-dark(#1a1a1a, #e6e2d9);
+  --color-muted: light-dark(#716b63, #a39d92);
   --color-border: light-dark(rgba(17, 17, 17, 0.16), rgba(239, 235, 227, 0.16));
   --color-rule: light-dark(rgba(17, 17, 17, 0.75), rgba(239, 235, 227, 0.5));
   --color-panel: light-dark(#f1efe6, #1e1d1a);
@@ -64,8 +57,8 @@
   );
   --color-accent: light-dark(#8b0000, #e0806f);
   --color-underline: light-dark(
-    rgba(165, 50, 36, 0.55),
-    rgba(224, 128, 111, 0.55)
+    rgba(26, 26, 26, 0.25),
+    rgba(239, 235, 227, 0.3)
   );
   --color-link: var(--color-accent);
 
@@ -75,11 +68,10 @@
      the column widens on big monitors. */
   --leading: 1.5;
 
-  /* The reading column, about 85 characters of prose: on the wide side
-     of comfortable, which the 1.5 leading carries. Big monitors get a
-     little more, with looser leading to keep long lines easy to track.
-     rem, so it also grows with the root font-size (base.css). */
-  --measure: 45rem;
+  /* The reading column, about 75 characters of prose. Big monitors get
+     a little more, with looser leading to keep long lines easy to
+     track. rem, so it also grows with the root font-size (base.css). */
+  --measure: 40rem;
   /* Figures, diagrams, wide tables and long code break out to this.
      Keep the `sizes` attribute in responsive-img.html in step. */
   --measure-wide: min(92vw, clamp(68rem, 64vw + 4rem, 84rem));
@@ -96,13 +88,13 @@
 
 @media (min-width: 1920px) {
   :root {
-    --measure: 47.5rem;
+    --measure: 42rem;
   }
 }
 
 @media (min-width: 2400px) {
   :root {
-    --measure: 50rem;
+    --measure: 44rem;
     --leading: 1.55;
   }
 }
@@ -110,11 +102,10 @@
 @media (max-width: 640px) {
   :root {
     --text-sm: 0.9375rem;
-    --text-base: 1rem;
     --text-prose: 1.125rem;
-    --text-md: 1.35rem;
-    --text-lg: 1.62rem;
-    --text-xl: 2.333rem;
+    --text-lg: 1.375rem;
+    --text-xl: 2.25rem;
+    --space-section: 2.75rem;
     --rhythm: 1.125rem;
     /* Shared by the header row, the page column and full-bleed code, so
        chrome and content stay flush. */

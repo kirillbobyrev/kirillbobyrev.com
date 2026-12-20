@@ -5,7 +5,9 @@ A quiet, book-like Hugo theme for
 [Tufte CSS](https://edwardtufte.github.io/tufte-css/): ink on warm paper,
 one accent color, and
 [Newsreader](https://github.com/productiontype/Newsreader) for everything but
-code.
+code. Hierarchy comes from weight and tone rather than many sizes: semibold
+titles, text-size everything else, muted metadata. The home page lists the
+five latest posts under its bio.
 
 ## Content contract
 

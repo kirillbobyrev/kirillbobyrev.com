@@ -42,8 +42,7 @@ pre.mermaid {
 .figure-caption {
   contain: inline-size;
   margin-block-start: var(--space-xs);
-  font-size: var(--text-base);
-  font-style: italic;
+  font-size: var(--text-sm);
   color: var(--color-muted);
 }
 

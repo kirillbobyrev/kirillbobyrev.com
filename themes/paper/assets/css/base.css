@@ -32,7 +32,7 @@ video {
   background-color: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-serif);
-  font-size: var(--text-base);
+  font-size: var(--text-prose);
   line-height: 1.45;
   /* Real italic and bold faces only; never fake either. */
   font-synthesis: none;

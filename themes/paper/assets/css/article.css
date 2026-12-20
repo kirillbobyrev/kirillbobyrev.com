@@ -1,30 +1,30 @@
-/* Blog posts: the title block. The body is prose (prose.css). */
+/* Blog posts: the title block. The body is prose (prose.css). Date and
+   deck at the text size, muted; the title alone is large. */
 .article-header {
-  margin-block: var(--space-3xl) var(--space-xl);
+  margin-block-start: calc(var(--space-3xl) * 1.4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
 }
 
 .article-meta {
-  display: block;
-  margin-block-start: var(--space-l);
-  font-size: var(--text-base);
-  font-style: italic;
+  order: -1;
+  margin-block-end: calc(var(--space-m) * -0.5);
+  font-size: var(--text-prose);
+  font-variant-numeric: tabular-nums;
   color: var(--color-muted);
 }
 
 .article-deck {
-  margin: var(--space-l) 0 0;
-  font-size: var(--text-md);
-  line-height: 1.35;
-  color: var(--color-text);
+  margin: 0;
+  font-size: var(--text-prose);
+  line-height: 1.45;
+  color: var(--color-muted);
   text-wrap: pretty;
 }
 
 @media (max-width: 640px) {
   .article-header {
-    margin-block: var(--space-xl) var(--gutter);
-  }
-
-  .article-meta {
-    margin-block-start: var(--space-s);
+    margin-block-start: var(--space-2xl);
   }
 }

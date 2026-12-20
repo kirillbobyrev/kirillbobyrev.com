@@ -4,11 +4,11 @@
       <h1 class="page-heading">404</h1>
       <p class="lede">This URL &notin; <code>/</code>.</p>
     </header>
-    <div class="link-row">
-      <a href="/" class="social-link">About</a>
+    <nav class="link-row" aria-label="Way back">
+      <a href="/">About</a>
       {{- with site.GetPage "/blog" -}}
-        <a href="{{ .RelPermalink }}" class="social-link">{{ .Title }}</a>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
       {{- end -}}
-    </div>
+    </nav>
   </article>
 {{- end -}}
