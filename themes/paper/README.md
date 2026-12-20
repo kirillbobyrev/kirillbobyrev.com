@@ -23,7 +23,6 @@ Front matter the theme understands, beyond Hugo's standard fields:
 Site params: `[params.author]`, `[params.social]`, `params.description`, and
 `[services.googleAnalytics]` (production builds only).
 
-Markdown supports Goldmark extras (`~sub~`, `^sup^`, `==mark==`,
-`++insert++`, `~~delete~~`), `\( \)` / `\[ \]` / `$$` math, ` ```mermaid `
-diagrams, and GitHub-style alerts (`> [!NOTE]` and friends). A standalone
-image renders as a figure with its title as the caption.
+Markdown supports `\( \)` / `\[ \]` / `$$` math (KaTeX, server-side;
+its stylesheet loads only on pages with math). A standalone image renders as
+a responsive figure with its title as the caption.

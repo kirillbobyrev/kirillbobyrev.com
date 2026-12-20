@@ -1,9 +1,9 @@
-/* Things you look at rather than read: figures, code, math, diagrams.
+/* Things you look at rather than read: figures, code, math.
    They grow past the reading column, up to --measure-wide. */
 
 /* Figures take only the room their image needs: its natural width (the
    width attribute from responsive-img.html), scaled down past
-   --measure-wide, centered on the column like tables and diagrams. At
+   --measure-wide, centered on the column like tables. At
    least the column wide, so a caption under a small (or not yet loaded)
    image still wraps at the text's measure. */
 .figure-block {
@@ -12,18 +12,6 @@
   max-width: var(--measure-wide);
   margin-block: var(--rhythm);
   margin-inline: 0;
-  margin-inline-start: 50%;
-  translate: -50% 0;
-}
-
-/* Diagrams likewise: as wide as the drawing (sized by mermaid.js) plus
-   padding, and at least the column, so the panel lines up with the
-   text. */
-pre.mermaid {
-  width: max-content;
-  min-width: 100%;
-  max-width: var(--measure-wide);
-  margin-block: var(--rhythm);
   margin-inline-start: 50%;
   translate: -50% 0;
 }
@@ -102,51 +90,10 @@ code:not(pre code) {
   }
 }
 
-/* Mermaid: the source shows as quiet monospace until the script draws
-   the SVG. */
-pre.mermaid {
-  display: flex;
-  justify-content: center;
-  padding: var(--space-xl) var(--space-l);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background-color: var(--color-panel);
-  overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  line-height: 1.6;
-  color: var(--color-muted);
-}
-
-/* Its natural width, shrinking to fit a narrow panel rather than
-   scrolling. */
-pre.mermaid svg {
-  min-width: 0;
-  max-width: 100%;
-  height: auto;
-}
-
-/* Mermaid sometimes sizes a label's box a little narrow for this font. */
-pre.mermaid svg foreignObject {
-  overflow: visible;
-}
-
-/* Labels are <p>s inside .prose; hand Mermaid back the metrics it sized
-   them with. */
-pre.mermaid p {
-  font-family: inherit;
-  font-size: inherit;
-  line-height: inherit;
-}
-
 @media (max-width: 640px) {
   /* Full-bleed on phones, so no corners. */
   .highlight {
     margin-inline: calc(var(--gutter) * -1);
     border-radius: 0;
-  }
-
-  pre.mermaid {
-    padding-inline: var(--space-m);
   }
 }

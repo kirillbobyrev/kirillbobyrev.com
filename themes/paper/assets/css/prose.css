@@ -58,8 +58,6 @@
   margin-block-start: var(--space-xs);
 }
 
-/* Explicit color: it also reaches Mermaid's label <p>s (see
-   blocks.css). */
 .prose p {
   margin-block: var(--rhythm);
   font-size: var(--text-prose);
@@ -146,18 +144,7 @@
   color: var(--color-heading);
 }
 
-/* ==mark== and ++insert++, in the ink rather than UA yellow. */
-.prose mark {
-  padding-inline: 0.1em;
-  background-color: color-mix(in srgb, var(--color-accent) 22%, transparent);
-  color: inherit;
-}
-
-.prose ins {
-  text-decoration-color: var(--color-accent);
-}
-
-/* Footnote refs and ^sup^/~sub~ without opening up the line. */
+/* Footnote refs without opening up the line. */
 .prose :is(sup, sub) {
   font-size: 0.75em;
   line-height: 0;
@@ -237,53 +224,6 @@
 
 .prose tbody tr:hover td {
   background-color: var(--color-bg-hover);
-}
-
-/* GitHub-style alerts (render-blockquote.html): no box, just a colored
-   rule and a bold title, like a marginal mark on the page. The color is
-   on the rule only, so every title holds AA as text. */
-.callout {
-  --callout-color: var(--color-rule);
-  margin-block: calc(var(--rhythm) * 1.25);
-  padding: var(--space-3xs) 0 var(--space-3xs) var(--space-l);
-  border-inline-start: 2px solid var(--callout-color);
-}
-
-.callout-note {
-  --callout-color: light-dark(#2f6db5, #6ea8f0);
-}
-
-.callout-tip {
-  --callout-color: light-dark(#2f7a4d, #5cbf86);
-}
-
-.callout-important {
-  --callout-color: light-dark(#7446b8, #ae8fe6);
-}
-
-.callout-warning {
-  --callout-color: light-dark(#9a6200, #dda13a);
-}
-
-.callout-caution {
-  --callout-color: var(--color-accent);
-}
-
-/* .prose-scoped to outrank the paragraph rules. */
-.prose .callout-title {
-  margin: 0 0 var(--space-3xs);
-  font-size: var(--text-prose);
-  font-weight: 700;
-  line-height: 1.4;
-  color: var(--color-heading);
-}
-
-.prose .callout > :is(p, ul, ol):last-child {
-  margin-block-end: 0;
-}
-
-.prose .callout-title + :is(p, ul, ol) {
-  margin-block-start: 0;
 }
 
 /* The {{< crests >}} shortcode. */

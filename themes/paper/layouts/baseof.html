@@ -10,8 +10,5 @@
     <main id="content" class="site-container">
       {{- block "main" . }}{{ end }}
     </main>
-    {{- if .Store.Get "hasMermaid" -}}
-      {{- partial "script.html" (dict "path" "js/mermaid.js" "module" true) -}}
-    {{- end -}}
   </body>
 </html>
