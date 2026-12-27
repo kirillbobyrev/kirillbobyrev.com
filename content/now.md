@@ -12,8 +12,10 @@ World modeling for simulation at Waymo.
 
 ## Learning
 
-Watching [CS 336](https://cs336.stanford.edu/) lectures and reading Sebastian Raschka's [Build a Large
-Language Model (From
+Following [CS 329Z](https://cs329z.stanford.edu/), Stanford's course on
+engineering AI agents. Reading [Operating Systems: Three Easy
+Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/) and Sebastian Raschka's [Build a
+Large Language Model (From
 Scratch)](https://www.manning.com/books/build-a-large-language-model-from-scratch).
 
 ## Playing
