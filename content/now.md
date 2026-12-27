@@ -12,16 +12,14 @@ World modeling for simulation at Waymo.
 
 ## Learning
 
-Watching [CS 336](https://cs336.stanford.edu/) lectures and reading Sebastian Raschka's [Build a Large
+Following [CS 329Z](https://cs329z.stanford.edu/). Reading [Operating Systems:
+Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/) and [Build a Large
 Language Model (From
 Scratch)](https://www.manning.com/books/build-a-large-language-model-from-scratch).
 
 ## Playing
 
-- GTA 6 and Football Manager 27.
-- Chess on [Lichess](https://lichess.org/@/kirillbobyrev).
-- At the table: [Splendor Duel](https://boardgamegeek.com/boardgame/364073/splendor-duel)
-  and [Duel for Middle-earth](https://boardgamegeek.com/boardgame/421006/the-lord-of-the-rings-duel-for-middle-earth).
+Hollow Knight and Silksong.
 
 ## Offline
 
