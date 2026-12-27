@@ -19,10 +19,7 @@ Scratch)](https://www.manning.com/books/build-a-large-language-model-from-scratc
 
 ## Playing
 
-- GTA 6 and Football Manager 27.
-- Chess on [Lichess](https://lichess.org/@/kirillbobyrev).
-- At the table: [Splendor Duel](https://boardgamegeek.com/boardgame/364073/splendor-duel)
-  and [Duel for Middle-earth](https://boardgamegeek.com/boardgame/421006/the-lord-of-the-rings-duel-for-middle-earth).
+Hollow Knight and Silksong.
 
 ## Offline
 
